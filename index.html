@@ -3,81 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Pathfinder Visualizer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>BFS Visualizer</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app">
     <header>
-      <h1>PATHFINDER <span class="accent">VISUALIZER</span></h1>
-      <p class="subtitle">BFS &amp; A* Algorithm Exploration</p>
+      <h1>BFS VISUALIZER</h1>
     </header>
 
     <main>
-      <div class="grid-wrapper">
-        <div class="grid-hint">
-          <span class="hint-dot hint-hover"></span> Hover to preview neighbors &nbsp;|&nbsp;
-          <span class="hint-dot hint-wall"></span> Click to toggle walls
-        </div>
-        <div id="grid-container"></div>
-      </div>
+      <div id="grid-container"></div>
 
-      <div class="panel">
-        <div class="panel-section">
-          <h2 class="panel-title">Coordinates</h2>
-          <div class="input-grid">
-            <label>Start X <input type="number" id="startX" value="0" min="0"/></label>
-            <label>Start Y <input type="number" id="startY" value="0" min="0"/></label>
-            <label>Goal X  <input type="number" id="goalX"  value="9" min="0"/></label>
-            <label>Goal Y  <input type="number" id="goalY"  value="9" min="0"/></label>
-          </div>
+      <div class="controls">
+        <div class="input-group">
+          <label>Start: <input type="number" id="startX" value="0"/> <input type="number" id="startY" value="0"/></label>
+          <label>Goal: <input type="number" id="goalX" value="9"/> <input type="number" id="goalY" value="9"/></label>
         </div>
 
-        <div class="panel-section">
-          <h2 class="panel-title">Grid Size</h2>
-          <div class="input-grid">
-            <label>Columns <input type="number" id="gridWidth"  value="10" min="2" max="50"/></label>
-            <label>Rows    <input type="number" id="gridHeight" value="10" min="2" max="50"/></label>
-          </div>
-          <button id="btn-build" class="btn btn-secondary">Rebuild Grid</button>
+        <div class="buttons">
+          <button id="btn-run">Run BFS</button>
+          <button id="btn-clear">Clear Walls</button>
+          <button id="btn-reset">Reset Path</button>
         </div>
-
-        <div class="panel-section">
-          <h2 class="panel-title">Algorithm</h2>
-          <div class="algo-toggle">
-            <label class="radio-label">
-              <input type="radio" name="algo" value="bfs" checked/> BFS
-            </label>
-            <label class="radio-label">
-              <input type="radio" name="algo" value="astar"/> A*
-            </label>
-          </div>
-        </div>
-
-        <div class="panel-section legend">
-          <h2 class="panel-title">Legend</h2>
-          <div class="legend-items">
-            <span class="legend-block start"></span> Start
-            <span class="legend-block end"></span> Goal
-            <span class="legend-block wall"></span> Wall
-            <span class="legend-block visited"></span> Visited
-            <span class="legend-block path"></span> Path
-          </div>
-        </div>
-
-        <div class="panel-section buttons">
-          <button id="btn-clear" class="btn btn-outline">Clear Walls</button>
-          <button id="btn-reset" class="btn btn-outline">Reset Grid</button>
-          <button id="btn-run"   class="btn btn-primary">Run Algorithm</button>
-        </div>
-
-        <div id="status-box" class="status-box hidden"></div>
+        
+        <div id="status-box"></div>
       </div>
     </main>
   </div>
-
   <script src="script.js"></script>
 </body>
 </html>
