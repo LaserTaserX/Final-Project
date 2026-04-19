@@ -1,23 +1,88 @@
-body { font-family: sans-serif; background: #f0f0f0; display: flex; justify-content: center; padding: 20px; }
-.app { max-width: 600px; width: 100%; text-align: center; }
-
-#grid-container { 
-  display: grid; 
-  gap: 1px; 
-  background: #ccc; 
-  border: 1px solid #ccc; 
-  margin: 20px 0;
+body {
+  font-family: monospace;
+  padding: 16px;
+  background: #f5f5f5;
 }
 
-.cell { width: 100%; aspect-ratio: 1; background: white; cursor: pointer; }
-.wall { background: #333; }
-.start { background: #4caf50; }
-.end { background: #f44336; }
-.visited { background: #bbdefb; }
-.path { background: #ffeb3b; }
+h2 {
+  margin-bottom: 12px;
+}
 
-.controls { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-.input-group { margin-bottom: 10px; }
-input { width: 40px; margin-right: 10px; }
-button { padding: 8px 12px; cursor: pointer; margin: 2px; }
-#status-box { margin-top: 10px; font-weight: bold; height: 20px; }
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+#controls label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#controls input[type="number"],
+#controls input[type="text"] {
+  width: 60px;
+  padding: 2px 4px;
+}
+
+#controls button {
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.divider {
+  color: #aaa;
+}
+
+#legend {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.legend-box {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #999;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+
+#grid {
+  display: inline-grid;
+  gap: 1px;
+  background: #999;
+  border: 1px solid #999;
+}
+
+.cell {
+  width: 36px;
+  height: 36px;
+  background: white;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.cell.wall    { background: #222; }
+.cell.start   { background: #2ecc71; }
+.cell.end     { background: #e74c3c; }
+.cell.visited { background: #74b9ff; }
+.cell.path    { background: #fdcb6e; }
+
+.legend-box.wall    { background: #222; }
+.legend-box.start   { background: #2ecc71; }
+.legend-box.end     { background: #e74c3c; }
+.legend-box.visited { background: #74b9ff; }
+.legend-box.path    { background: #fdcb6e; }
+
+#message {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #333;
+}
