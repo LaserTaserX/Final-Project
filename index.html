@@ -1,36 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>BFS Visualizer</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <title>BFS Pathfinder</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
-    <header>
-      <h1>BFS VISUALIZER</h1>
-    </header>
 
-    <main>
-      <div id="grid-container"></div>
+  <h2>Pathfinder Visualizer</h2>
 
-      <div class="controls">
-        <div class="input-group">
-          <label>Start: <input type="number" id="startX" value="0"/> <input type="number" id="startY" value="0"/></label>
-          <label>Goal: <input type="number" id="goalX" value="9"/> <input type="number" id="goalY" value="9"/></label>
-        </div>
+  <div id="controls">
+    <label>Rows: <input id="rows" type="number" value="10" min="2" max="30"></label>
+    <label>Cols: <input id="cols" type="number" value="10" min="2" max="30"></label>
+    <button id="buildBtn">Build Grid</button>
 
-        <div class="buttons">
-          <button id="btn-run">Run BFS</button>
-          <button id="btn-clear">Clear Walls</button>
-          <button id="btn-reset">Reset Path</button>
-        </div>
-        
-        <div id="status-box"></div>
-      </div>
-    </main>
+    <span class="divider">|</span>
+
+    <label>Start (row,col): <input id="startInput" type="text" value="0,0" size="5"></label>
+    <label>End (row,col): <input id="endInput" type="text" value="9,9" size="5"></label>
+    <button id="setBtn">Set Start/End</button>
+
+    <span class="divider">|</span>
+
+    <button id="runBtn">Run BFS</button>
+    <button id="clearBtn">Clear Visited</button>
+    <button id="resetBtn">Reset Walls</button>
   </div>
+
+  <div id="legend">
+    <span class="legend-box start"></span> Start
+    <span class="legend-box end"></span> End
+    <span class="legend-box wall"></span> Wall
+    <span class="legend-box visited"></span> Visited
+    <span class="legend-box path"></span> Path
+  </div>
+
+  <div id="grid"></div>
+
+  <div id="message"></div>
+
   <script src="script.js"></script>
 </body>
 </html>
